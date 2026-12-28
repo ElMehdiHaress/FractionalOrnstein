@@ -15,6 +15,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y octave
 
+      - name: Check increment variance
+        run: octave -qf variance_test.m
+
       - name: Run tests (scripts)
         env:
           OCTAVE: octave -qf --eval

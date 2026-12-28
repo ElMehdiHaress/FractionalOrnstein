@@ -56,17 +56,18 @@ function B = fbm1d(H, M, T)
     % --- Generate complex Gaussian vector with required spectrum
     wk = zeros(L, 1) + 0i;
 
+    % fft is unnormalised. Each coefficient needs E|wk(j)|^2 = lam(j)/L.
     % j = 0 term
-    wk(1) = sqrt(lam(1)/(2*L)) * randn();
+    wk(1) = sqrt(lam(1)/L) * randn();
 
     % j = M term
-    wk(M+1) = sqrt(lam(M+1)/(2*L)) * randn();
+    wk(M+1) = sqrt(lam(M+1)/L) * randn();
 
     % Pairs j = 1..M-1 with conjugate symmetry
     for j = 2:M
         a = randn(); b = randn();
         c = (a + 1i*b);
-        scale = sqrt(lam(j)/(4*L));
+        scale = sqrt(lam(j)/(2*L));
         wk(j)         = scale * c;
         wk(L - j + 2) = conj(scale * c);
     end
